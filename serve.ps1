@@ -73,6 +73,28 @@ function Load-EbayConfig {
       Write-Host "  WARNING: ebay.config.json is invalid JSON - running without eBay." -ForegroundColor Yellow
     }
   }
+  # .env (git-ignored) - filled-in values override ebay.config.json.
+  $envPath = Join-Path $root ".env"
+  if (Test-Path $envPath) {
+    $vars = @{}
+    foreach ($line in [System.IO.File]::ReadAllLines($envPath, $UTF8)) {
+      $t = $line.Trim()
+      if (-not $t -or $t.StartsWith("#") -or $t.IndexOf("=") -lt 1) { continue }
+      $k = $t.Substring(0, $t.IndexOf("=")).Trim()
+      $v = $t.Substring($t.IndexOf("=") + 1).Trim()
+      if ($v.Length -ge 2 -and (($v.StartsWith('"') -and $v.EndsWith('"')) -or ($v.StartsWith("'") -and $v.EndsWith("'")))) { $v = $v.Substring(1, $v.Length - 2) }
+      if ($v) { $vars[$k] = $v }
+    }
+    if ($vars["EBAY_ENVIRONMENT"])   { $script:ebay.env = $vars["EBAY_ENVIRONMENT"].ToLower() }
+    if ($vars["EBAY_CLIENT_ID"])     { $script:ebay.clientId = $vars["EBAY_CLIENT_ID"] }
+    if ($vars["EBAY_CLIENT_SECRET"]) { $script:ebay.clientSecret = $vars["EBAY_CLIENT_SECRET"] }
+    if ($vars["EBAY_RUNAME"])        { $script:ebay.redirectUri = $vars["EBAY_RUNAME"] }
+    if ($vars["EBAY_MARKETPLACE_ID"]) {
+      $m = $vars["EBAY_MARKETPLACE_ID"].ToUpper()
+      if ($script:MARKETS.ContainsKey($m)) { $script:ebay.marketplace = $m }
+      else { Write-Host "  WARNING: unknown EBAY_MARKETPLACE_ID '$m' - using the app's region instead." -ForegroundColor Yellow }
+    }
+  }
 }
 function Ebay-Configured { return [bool]($script:ebay.clientId -and $script:ebay.clientSecret) }
 function Ebay-Base {

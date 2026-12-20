@@ -307,10 +307,7 @@ table.tbl tr:hover td { background: var(--bg-2); }
 .acct-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
-.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.nowrap { white-space: nowrap; }
 .center { text-align: center; }
-.mt-0 { margin-top: 0; } .mb-0 { margin-bottom: 0; }
 
 /* ---------- Sold / take-down / stale ---------- */
 .chip.chip-alert { border-color: rgba(248,113,113,.5); background: rgba(248,113,113,.10); }
@@ -369,7 +366,6 @@ table.tbl tr:hover td { background: var(--bg-2); }
 .install-slot { padding: 0 6px 6px; }
 
 /* ---------- Mobile ---------- */
-.mobile-only { display: none; }
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
   .sidebar {
@@ -394,7 +390,6 @@ table.tbl tr:hover td { background: var(--bg-2); }
   .form-grid, .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
   .grid.cols-4 { grid-template-columns: 1fr 1fr; }
   .view { padding: 16px; }
-  .mobile-only { display: block; }
   .topbar { padding: 0 14px; }
   .save-banner { margin: 10px 16px 0; }
   .modal-backdrop { padding: 12px; }

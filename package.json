@@ -1,0 +1,10 @@
+{
+  "name": "omnilist",
+  "private": true,
+  "description": "Reselling tracker: list once, track every marketplace, sales and profit.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs"
+  }
+}

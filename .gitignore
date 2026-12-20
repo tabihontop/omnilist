@@ -3,12 +3,40 @@
 .env.*
 !.env.example
 ebay.config.json
-ebay.tokens.json
+ebay.config.*.json
+!ebay.config.example.json
+ebay.tokens*.json
+credentials*.json
+secrets/
+*.secret
 *.pem
 *.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
 
-# Dependencies & test output
+# Your own data exported from the app (Settings → Your data): photos, prices, sales
+omnilist-backup-*.json
+omnilist-inventory-*.csv
+omnilist-sales-*.csv
+
+# Git backups made during the privacy clean-up (full history inside)
+*.bundle
+
+# Local notes (not for the public repo)
+ADATVEDELMI-JAVITAS.md
+
+# Editor / AI-assistant local settings
+.claude/
+.vscode/
+.idea/
+
+# Dependencies, logs & test output
 node_modules/
+npm-debug.log*
+*.log
+coverage/
 test-results/
 playwright-report/
 

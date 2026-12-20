@@ -77,6 +77,17 @@
     const acc = store.accounts().find((a) => a.id === product.accountId) || store.activeAccount();
     const conn = acc.connections[market];
     return connectors.publish(market, product, conn, onProgress).then((res) => {
+      // Marked sold while this was still publishing: keep the sale's status
+      // ("sold" / "Take down!") instead of overwriting it, and only remember
+      // the new URL / eBay ids. Undo sale then restores the real result.
+      const now = store.getProduct(product.id);
+      const cur = now && now.listings[market];
+      if (now && now.sale && cur && cur.status !== "pending") {
+        if (now.sale.prev && now.sale.prev[market] && now.sale.prev[market].status === "pending") now.sale.prev[market] = res;
+        const kept = Object.assign({}, cur, connectors.ebayIds(res), res.status === "live" && res.url ? { url: res.url } : {});
+        store.setListing(product.id, market, kept);
+        return kept;
+      }
       store.setListing(product.id, market, res);
       return res;
     });

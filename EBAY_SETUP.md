@@ -43,6 +43,13 @@ your secret off the browser, which is required).
 
 ## Step 3 — Add your keys to OmniList
 
+**Easiest: the `.env` file.** In the `omnilist` folder, copy **`.env.example`** to
+**`.env`** and fill in `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` (and later `EBAY_RUNAME`).
+`.env` is git-ignored and never served to the browser. Values filled in there override
+`ebay.config.json`.
+
+**Or** use the JSON config:
+
 1. In the `omnilist` folder, copy **`ebay.config.example.json`** to **`ebay.config.json`**.
 2. Open `ebay.config.json` and fill it in:
 
@@ -80,10 +87,10 @@ your secret off the browser, which is required).
 
 | Symptom | Likely cause / fix |
 |---|---|
-| Console says `eBay: simulated` | `ebay.config.json` missing or `clientId`/`clientSecret` blank. |
+| Console says `eBay: not connected` | `ebay.config.json` missing or `clientId`/`clientSecret` blank. |
 | Appraisal still says "Demo data" | Backend unreachable (opened `index.html` directly?) — launch via `serve.ps1`. Demo mode never gives a Buy/Pass call. |
 | `forbidden_origin` | Open the app at the exact address the server printed (e.g. `http://localhost:8080`); other sites/tabs can't call the local API. |
-| `eBay live request failed … 401 / invalid_client` | Wrong keys, or `environment` doesn't match the keyset (sandbox keys with `"production"` or vice-versa). |
+| `eBay request failed … 401 / invalid_client` | Wrong keys, or `environment` doesn't match the keyset (sandbox keys with `"production"` or vice-versa). |
 | LIVE badge shows but few/no eBay comps | Expected on **sandbox** (sparse catalog). Switch to **production**. |
 | Production returns `Access denied`/`Insufficient permissions` | Enable/accept the **Buy APIs** agreement for your production keyset in the eBay portal. |
 

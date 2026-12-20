@@ -415,6 +415,6 @@
     markSold, undoSale, markDelisted,
     appraisals, addAppraisal,
     setDraft, takeDraft,
-    loadDemo, resetDemo: loadDemo, clearAll, exportState, replaceState,
+    loadDemo, clearAll, exportState, replaceState,
   };
 })();

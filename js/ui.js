@@ -92,9 +92,6 @@
     const d = Math.floor(h / 24); if (d < 30) return d + "d ago";
     return fmtDate(ts);
   }
-  function slugify(s) {
-    return String(s || "item").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "item";
-  }
   function composeTitle(brand, query) {
     brand = (brand || "").trim(); query = (query || "").trim();
     if (!brand) return query;
@@ -253,7 +250,7 @@
   }
 
   window.App.ui = {
-    el, clear, safeUrl, openSafe, money, money2, moneyAuto, fmtDate, timeAgo, slugify, uid,
+    el, clear, safeUrl, openSafe, money, money2, moneyAuto, fmtDate, timeAgo, uid,
     hashString, mulberry32, colorFor, initials, composeTitle,
     toast, modal, confirmDialog, prompt2,
     fileToDataURL, resizeImage,

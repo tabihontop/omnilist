@@ -49,8 +49,8 @@ your secret off the browser, which is required).
 ```json
 {
   "environment": "sandbox",
-  "clientId": "YourApp-OmniList-SBX-abc123-4d5e6f",
-  "clientSecret": "SBX-1234567890abcdef1234567890",
+  "clientId": "YOUR-EBAY-APP-ID-CLIENT-ID",
+  "clientSecret": "YOUR-EBAY-CERT-ID-CLIENT-SECRET",
   "marketplaceId": ""
 }
 ```

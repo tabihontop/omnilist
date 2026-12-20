@@ -1,6 +1,16 @@
 # Secrets & local state — NEVER publish these
+.env
+.env.*
+!.env.example
 ebay.config.json
 ebay.tokens.json
+*.pem
+*.key
+
+# Dependencies & test output
+node_modules/
+test-results/
+playwright-report/
 
 # OS junk
 Thumbs.db

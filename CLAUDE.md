@@ -156,6 +156,14 @@ Soha ne lazítsd az agentek korlátait (különösen a `reverse-engineer` "Köte
 korlátok" részét), és ne adj nekik új eszközt vagy engedélyt kifejezett kérés
 nélkül.
 
+## Haladási napló (`progress.md`)
+- Minden érdemi munka után frissítsd: a "Jelenlegi állapot" és a "Következő
+  lépések" legyen naprakész, a Naplóba (legújabb felül, dátum szerint) röviden
+  írd be, mi történt, mi változott, milyen döntés született.
+- **Soha nem lehet 500 sor fölött.** 450 sor fölött a legrégebbi napokat 1-2
+  soros összefoglalóvá tömörítsd; a lényeges döntések maradjanak meg.
+- Publikus: titok, kulcs, személyes adat nem kerülhet bele.
+
 ## Ismert nyitott pontok
 - A `README.md` fájllistája nem említi a `.env`-et, a `package.json`-t és a
   `scripts/`-et, és a kulcsoknál még csak az `ebay.config.json`-t írja.

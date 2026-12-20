@@ -26,12 +26,14 @@ omnilist-sales-*.csv
 
 # Local notes (not for the public repo)
 ADATVEDELMI-JAVITAS.md
-CLAUDE.md
 
-# Editor / AI-assistant local settings
-.claude/
+# Editor / AI-assistant personal settings (the shared .claude/ and CLAUDE.md are published)
+.claude/settings.local.json
+CLAUDE.local.md
 .vscode/
 .idea/
+# Link to the globally installed playwright-cli skill (install: npm i -g @playwright/cli; playwright-cli install --skills --global)
+.claude/skills/playwright-cli
 
 # Dependencies, logs & test output
 node_modules/

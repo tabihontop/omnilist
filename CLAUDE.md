@@ -165,5 +165,4 @@ nélkül.
 - Publikus: titok, kulcs, személyes adat nem kerülhet bele.
 
 ## Ismert nyitott pontok
-- A `README.md` fájllistája nem említi a `.env`-et, a `package.json`-t és a
-  `scripts/`-et, és a kulcsoknál még csak az `ebay.config.json`-t írja.
+- Jelenleg nincs.

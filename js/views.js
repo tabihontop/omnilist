@@ -695,7 +695,7 @@
     if (!isLive(result)) return null;
     if (result.verdict) return verdictCard(result.verdict, result);
     if (result.verdictBlocked === "currency") {
-      return el(".note.warn", [el("span.ni", "💱"), el("span", [el("strong", "No Buy/Pass call: "), "these eBay prices are in " + result.currency + " but your region uses " + result.regionCurrency + ". Change your region in Settings, or remove marketplaceId from ebay.config.json so eBay follows your region."])]);
+      return el(".note.warn", [el("span.ni", "💱"), el("span", [el("strong", "No Buy/Pass call: "), "these eBay prices are in " + result.currency + " but your region uses " + result.regionCurrency + ". Change your region in Settings, or clear EBAY_MARKETPLACE_ID in the .env file and restart the server so eBay follows your region."])]);
     }
     if (result.verdictBlocked === "no_connected") {
       return el(".note.warn", [el("span.ni", "🔗"), el("span", [el("strong", "No Buy/Pass call: "), "connect at least one marketplace you sell on (Marketplaces screen)."])]);
@@ -794,8 +794,8 @@
       slot.appendChild(el(".small.muted", "Available in the desktop version (start.bat) with your eBay keys. Here, eBay listings are prepared for you to post yourself.")); return;
     }
     const e = st.ebay || {};
-    if (!e.configured) { slot.appendChild(el(".note.warn", [el("span.ni", "⚠️"), el("span", "Add your app keys to ebay.config.json first (see EBAY_SETUP.md).")])); return; }
-    if (!e.redirectConfigured) { slot.appendChild(el(".note.warn", [el("span.ni", "⚠️"), el("span", "Add your RuName (redirectUri) to ebay.config.json to enable seller login (see EBAY_SETUP.md).")])); return; }
+    if (!e.configured) { slot.appendChild(el(".note.warn", [el("span.ni", "⚠️"), el("span", "Add your app keys to the .env file and restart the server first (see EBAY_SETUP.md).")])); return; }
+    if (!e.redirectConfigured) { slot.appendChild(el(".note.warn", [el("span.ni", "⚠️"), el("span", "Add your RuName (EBAY_RUNAME) to the .env file and restart the server to enable seller login (see EBAY_SETUP.md).")])); return; }
     if (!e.userAuthorized) {
       slot.appendChild(el(".small.muted", { style: { marginBottom: "8px" } }, "Connect your eBay seller account to publish real listings (" + e.environment + ", " + e.marketplace + ")."));
       slot.appendChild(el("button.btn.sm.primary", { onClick: () => connectEbaySeller(slot) }, "Connect eBay seller account"));

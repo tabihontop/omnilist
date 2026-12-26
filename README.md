@@ -23,6 +23,12 @@ The scanner uses your camera via `getUserMedia`, which browsers only allow on a
 
 No Node/Python needed — it's a tiny server built on PowerShell (already on Windows).
 
+**eBay keys (optional):** copy `.env.example` to `.env`, fill in `EBAY_CLIENT_ID` and
+`EBAY_CLIENT_SECRET`, and restart the server. `.env` is git-ignored and never served to
+the browser. See **[EBAY_SETUP.md](EBAY_SETUP.md)**.
+
+With Node 20+ you can also run `npm start`: a static server without the eBay backend.
+
 ### Option B — quick peek (no camera)
 Double-click **`index.html`**. Everything works **except** the live camera in *Appraise*
 (use the **Upload photo** button there instead).
@@ -79,7 +85,7 @@ The prototype is structured so each external dependency is isolated:
     (`/api/ebay/publish`) once your seller account is connected. See **[EBAY_SETUP.md](EBAY_SETUP.md)** (Phase 2).
   - Vinted, Depop, Facebook Marketplace & Sellpy → **ToS-safe handoff** (no automation): OmniList prepares a ready-to-post listing (copy-ready fields + downloadable photos) and opens their sell page so you post it yourself in one tap. (Sellpy is consignment — it opens Sellpy so you can send your items in.)
 - **`js/appraisal.js` → `tryLiveEbay(input)`** — ✅ **eBay is wired for real.**
-  When `ebay.config.json` exists, the eBay source uses live **Browse API** comps via
+  When your eBay keys are in `.env`, the eBay source uses live **Browse API** comps via
   the local backend (`serve.ps1` → `/api/ebay/search`). See **[EBAY_SETUP.md](EBAY_SETUP.md)**.
   Still simulated (swap in real data the same way):
   - Google Shopping → Custom Search / a SERP provider.
@@ -112,8 +118,11 @@ omnilist/
 │  ├─ inventory.js     # Dashboard: stats, take-downs, stale, filters, bulk actions
 │  ├─ settings.js      # Settings: region, fees, install, backup/export
 │  └─ app.js           # shell, hash router, account switcher, PWA, bootstrap
-├─ serve.ps1           # zero-dependency local server (for the camera)
+├─ serve.ps1           # zero-dependency local server + eBay API backend
 ├─ start.bat           # double-click launcher
+├─ .env.example        # template for .env (your eBay keys, git-ignored)
+├─ EBAY_SETUP.md       # how to get and add eBay keys
+├─ package.json, scripts/serve.mjs   # npm start: static server, no eBay
 └─ README.md
 ```
 

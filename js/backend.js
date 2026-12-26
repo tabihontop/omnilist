@@ -6,7 +6,7 @@
    site (or file://) /api/* doesn't exist: every call fails gracefully and the
    app treats eBay as a manual "handoff" marketplace.
    Every request carries X-OmniList-Marketplace (EBAY_DE for the EU region,
-   EBAY_GB for the UK) unless ebay.config.json pins a marketplace.
+   EBAY_GB for the UK) unless .env pins a marketplace.
    =========================================================================== */
 (function () {
   window.App = window.App || {};

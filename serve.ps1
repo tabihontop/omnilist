@@ -5,8 +5,9 @@
 #  * Exposes /api/* endpoints that proxy to eBay (keeps your secret off the
 #    browser; eBay APIs can't be called from client-side JS anyway).
 #
-# Configure eBay:  copy ebay.config.example.json -> ebay.config.json and fill in
-#                  your App ID (clientId) + Cert ID (clientSecret). See EBAY_SETUP.md.
+# Configure eBay:  copy .env.example -> .env and fill in EBAY_CLIENT_ID (App ID) +
+#                  EBAY_CLIENT_SECRET (Cert ID), then restart. See EBAY_SETUP.md.
+#                  (ebay.config.json still works; filled-in .env values win.)
 #
 # Run:   double-click start.bat   OR   right-click serve.ps1 -> Run with PowerShell
 # Stop:  close the window / Ctrl+C
@@ -32,7 +33,7 @@ $script:ebay = @{
   clientId     = $null
   clientSecret = $null
   redirectUri  = $null            # RuName (for seller OAuth consent)
-  marketplace  = $null            # only set when ebay.config.json pins one
+  marketplace  = $null            # only set when .env / ebay.config.json pins one
   token        = $null            # app token (Browse)
   tokenExp     = [datetime]::MinValue
 }
@@ -104,7 +105,7 @@ function Ebay-AuthHost { if ($script:ebay.env -eq "production") { "https://auth.
 function Ebay-WebHost  { if ($script:ebay.env -eq "production") { (Market-Info).web } else { "https://www.sandbox.ebay.com" } }
 function Tokens-Path   { Join-Path $root "ebay.tokens.json" }
 
-# The marketplace comes from ebay.config.json if pinned there, otherwise from
+# The marketplace comes from .env / ebay.config.json if pinned there, otherwise from
 # the app's region (the client sends X-OmniList-Marketplace: EBAY_DE / EBAY_GB).
 function Resolve-Market($req) {
   if ($script:ebay.marketplace) { $script:market = $script:ebay.marketplace; return }
@@ -547,7 +548,7 @@ function Handle-Api($req, $res) {
   }
   if ($path -eq "/api/ebay/search") {
     if (-not (Ebay-Configured)) {
-      Write-Json $res @{ ok = $false; error = "ebay_not_configured"; message = "Create ebay.config.json with clientId + clientSecret (see EBAY_SETUP.md)." } 503
+      Write-Json $res @{ ok = $false; error = "ebay_not_configured"; message = "Fill in EBAY_CLIENT_ID and EBAY_CLIENT_SECRET in the .env file, then restart the server (see EBAY_SETUP.md)." } 503
       return
     }
     $q = $req.QueryString["q"]
@@ -561,14 +562,14 @@ function Handle-Api($req, $res) {
     } catch {
       $msg = $_.Exception.Message
       $hint = ""
-      if ($msg -match "401|invalid_client|Unauthorized") { $hint = "Check your clientId/clientSecret and that they match the environment ($($script:ebay.env))." }
+      if ($msg -match "401|invalid_client|Unauthorized") { $hint = "Check EBAY_CLIENT_ID / EBAY_CLIENT_SECRET in .env and that they match the environment ($($script:ebay.env))." }
       Write-Json $res @{ ok = $false; error = "ebay_request_failed"; message = $msg; hint = $hint } 502
     }
     return
   }
   if ($path -eq "/api/ebay/auth/url") {
     if (-not (Ebay-Configured)) { Write-Json $res @{ ok = $false; error = "ebay_not_configured" } 503; return }
-    if (-not $script:ebay.redirectUri) { Write-Json $res @{ ok = $false; error = "no_redirect_uri"; message = "Add redirectUri (your RuName) to ebay.config.json - see EBAY_SETUP.md." } 400; return }
+    if (-not $script:ebay.redirectUri) { Write-Json $res @{ ok = $false; error = "no_redirect_uri"; message = "Fill in EBAY_RUNAME (your RuName) in the .env file, then restart the server - see EBAY_SETUP.md." } 400; return }
     Write-Json $res @{ ok = $true; url = (Get-AuthUrl) }
     return
   }
@@ -706,7 +707,7 @@ if (Ebay-Configured) {
   $mkText = if ($script:ebay.marketplace) { $script:ebay.marketplace } else { "from the app's region" }
   Write-Host "  eBay: LIVE ($($script:ebay.env), marketplace $mkText)" -ForegroundColor Cyan
 } else {
-  Write-Host "  eBay: not connected (no ebay.config.json yet - see EBAY_SETUP.md)" -ForegroundColor DarkGray
+  Write-Host "  eBay: not connected (no eBay keys in .env yet - see EBAY_SETUP.md)" -ForegroundColor DarkGray
 }
 Write-Host "  (close this window or press Ctrl+C to stop)" -ForegroundColor DarkGray
 Write-Host ""

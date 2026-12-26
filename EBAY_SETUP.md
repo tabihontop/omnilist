@@ -24,8 +24,8 @@ your secret off the browser, which is required).
 1. In the developer portal: **Hi, <you>** → **Application Keys** (or **Develop → Your keysets**).
 2. You'll see two environments: **Sandbox** and **Production**. Each has its own keys.
 3. For each keyset you need two values:
-   - **App ID (Client ID)** → goes in `clientId`
-   - **Cert ID (Client Secret)** → goes in `clientSecret`
+   - **App ID (Client ID)** → goes in `EBAY_CLIENT_ID`
+   - **Cert ID (Client Secret)** → goes in `EBAY_CLIENT_SECRET`
 
    *(You do NOT need the Dev ID or a redirect/RuName for appraisals — those are only
    for Phase 2 publishing.)*
@@ -87,7 +87,7 @@ your secret off the browser, which is required).
 
 | Symptom | Likely cause / fix |
 |---|---|
-| Console says `eBay: not connected` | `ebay.config.json` missing or `clientId`/`clientSecret` blank. |
+| Console says `eBay: not connected` | `EBAY_CLIENT_ID`/`EBAY_CLIENT_SECRET` blank in `.env`, or the server wasn't restarted after filling them in. |
 | Appraisal still says "Demo data" | Backend unreachable (opened `index.html` directly?) — launch via `serve.ps1`. Demo mode never gives a Buy/Pass call. |
 | `forbidden_origin` | Open the app at the exact address the server printed (e.g. `http://localhost:8080`); other sites/tabs can't call the local API. |
 | `eBay request failed … 401 / invalid_client` | Wrong keys, or `environment` doesn't match the keyset (sandbox keys with `"production"` or vice-versa). |
@@ -117,7 +117,8 @@ Seller publishing needs the seller to log in and consent (OAuth), which requires
    Set its **Auth accepted URL** and **Auth declined URL** to any HTTPS pages (the
    eBay-provided defaults are fine — you'll copy the code from the browser, so the page
    itself doesn't matter).
-3. Put the **RuName** into `ebay.config.json` as `redirectUri`:
+3. Put the **RuName** into `.env` as `EBAY_RUNAME` and restart the server. If you use the
+   JSON config instead, it goes in `ebay.config.json` as `redirectUri`:
 
 ```json
 {
